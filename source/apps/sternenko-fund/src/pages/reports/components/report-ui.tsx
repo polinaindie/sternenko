@@ -29,9 +29,13 @@ export const siteFilterTriggerClass = cn(
   "border-border h-[38px] w-full min-w-0 font-normal [&_span.truncate]:text-muted-foreground"
 )
 
-/** Popover panel width matches the filter trigger (Radix anchor width). */
+/**
+ * Popover panel width matches the filter trigger (Radix anchor width).
+ * z-index вищий за мобільну панель фільтрів (z-[1001]) — інакше випадаючий список
+ * відкривається під нею й виглядає так, ніби не працює.
+ */
 export const filterPopoverContentClass =
-  "w-[var(--radix-popover-trigger-width)] max-w-[calc(100vw-2rem)] p-2"
+  "z-[1050] w-[var(--radix-popover-trigger-width)] max-w-[calc(100vw-2rem)] p-2"
 
 /** Label accent when a filter shows a narrowed selection (not the placeholder). */
 export const siteFilterTriggerActiveClass = "[&_span.truncate]:text-white"

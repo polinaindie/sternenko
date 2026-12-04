@@ -29,8 +29,43 @@ function formatCompactReportNumber(value: number): string {
   return `${number} ${unit.suffix}`
 }
 
+/**
+ * Значення завжди має вміщатися в ширину картки: якщо при штатному розмірі
+ * воно ширше за контейнер, зменшуємо шрифт пропорційно. Ніколи не збільшує.
+ */
+function useFitValueToWidth<T extends HTMLElement>(dependency: string) {
+  const ref = React.useRef<T>(null)
+
+  React.useLayoutEffect(() => {
+    const node = ref.current
+    const container = node?.parentElement
+    if (!node || !container) return
+
+    const fit = () => {
+      node.style.fontSize = ""
+      const available = container.clientWidth
+      const needed = node.scrollWidth
+      if (available > 0 && needed > available) {
+        const current = parseFloat(getComputedStyle(node).fontSize)
+        node.style.fontSize = `${Math.floor(current * (available / needed) * 100) / 100}px`
+      }
+    }
+
+    fit()
+
+    const observer =
+      typeof ResizeObserver === "undefined" ? null : new ResizeObserver(fit)
+    observer?.observe(container)
+    void document.fonts?.ready.then(fit)
+
+    return () => observer?.disconnect()
+  }, [dependency])
+
+  return ref
+}
+
 const valueVariants = cva(
-  "block py-0.5 [font-family:var(--font-display-black)] leading-[1.05] tracking-[-0.02em] text-card-foreground tabular-nums",
+  "block py-0.5 whitespace-nowrap [font-family:var(--font-display-black)] leading-[1.05] tracking-[-0.02em] text-card-foreground tabular-nums",
   {
     variants: {
       size: {
@@ -69,8 +104,13 @@ function DisplayMetric({
   const formattedValue =
     typeof value === "number" ? formatReportNumber(value) : value
 
+  const valueRef = useFitValueToWidth<HTMLSpanElement>(
+    `${formattedValue}|${size}|${approximate}`
+  )
+
   const valueEl = (
     <span
+      ref={valueRef}
       className={cn(valueVariants({ size }))}
       title={approximate ? "Приблизна оцінка" : undefined}
     >

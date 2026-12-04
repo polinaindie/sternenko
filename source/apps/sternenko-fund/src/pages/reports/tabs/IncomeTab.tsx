@@ -475,14 +475,7 @@ export function IncomeTab({
         </div>
       </Stack>
 
-      <AppliedPeriodSummary
-        from={period.from}
-        to={period.to}
-        visible={
-          hasActiveIncomeFilters(appliedFilters) ||
-          !isDefaultIncomePeriod(period.from, period.to)
-        }
-      />
+      <AppliedPeriodSummary from={period.from} to={period.to} />
 
       <Stack className="gap-3">
         <IncomeMetricsCluster summary={summary} bare className="hidden lg:flex" />

@@ -5,8 +5,8 @@ import { formatReportDateShort } from "../lib/income-analytics"
 type AppliedPeriodSummaryProps = {
   from: Date
   to: Date
-  /** Показувати лише після застосованого фільтра. */
-  visible: boolean
+  /** Типово період видно завжди, навіть стандартний. */
+  visible?: boolean
   className?: string
 }
 
@@ -17,7 +17,7 @@ type AppliedPeriodSummaryProps = {
 export function AppliedPeriodSummary({
   from,
   to,
-  visible,
+  visible = true,
   className,
 }: AppliedPeriodSummaryProps) {
   if (!visible) return null

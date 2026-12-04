@@ -371,9 +371,8 @@ export function IssuanceTab() {
     !hasIssuanceFilterSelection(draftFilters) &&
     isSameIssuanceFilters(draftFilters, appliedFilters)
 
-  const activeFilterCount =
-    activeFilterChips.length +
-    (isDefaultIssuancePeriod(appliedFilters.from, appliedFilters.to) ? 0 : 1)
+  /** Період теж є чіпсом, тож окремо його не додаємо. */
+  const activeFilterCount = activeFilterChips.length
   const isLoading = pendingFilters !== null
   const visibleRows = isLoading ? [] : filteredRows
 
@@ -661,11 +660,7 @@ export function IssuanceTab() {
           </div>
         </StickyFilterBar>
 
-        <AppliedPeriodSummary
-          from={appliedFilters.from}
-          to={appliedFilters.to}
-          visible={hasIssuanceFilterSelection(appliedFilters)}
-        />
+        <AppliedPeriodSummary from={appliedFilters.from} to={appliedFilters.to} />
 
         <p
           className="sr-only"

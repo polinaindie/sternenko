@@ -32,7 +32,7 @@ export type IssuanceFilterChip = {
   label: string
   /** Скільки зі знайдених записів належить цьому значенню; сума чіпсів одного виміру дорівнює загальній кількості. */
   count: number
-  type: "name" | "project" | "fundraising" | "unit" | "category"
+  type: "name" | "period" | "project" | "fundraising" | "unit" | "category"
 }
 
 export type IssuanceResultPayload = {
@@ -315,6 +315,15 @@ export function buildIssuanceFilterChips(
     })
   }
 
+  if (!isDefaultIssuancePeriod(filters.from, filters.to)) {
+    chips.push({
+      id: "period",
+      label: formatIssuancePeriod(filters.from, filters.to),
+      count: rows.length,
+      type: "period",
+    })
+  }
+
   if (
     filters.projects.length > 0 &&
     filters.projects.length < ISSUANCE_PROJECT_OPTIONS.length
@@ -380,6 +389,10 @@ export function removeIssuanceFilterChip(
 ): IssuanceFilters {
   if (chip.type === "name") {
     return { ...filters, nameQuery: "" }
+  }
+
+  if (chip.type === "period") {
+    return { ...filters, ...defaultIssuancePeriod() }
   }
 
   if (chip.type === "project") {
